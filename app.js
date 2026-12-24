@@ -158,7 +158,7 @@ function wireAudio(ls){
   var ok = false;
   audio.addEventListener('loadedmetadata', function(){
     ok = true;
-    note.textContent = 'التسجيل جاهز · '+Math.round(audio.duration)+' ثانية · بيشتغل من غير نت';
+    note.textContent = 'التسجيل جاهز · '+String(Math.round(audio.duration)).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; })+' ثانية · بيشتغل من غير نت';
     if(durTop) durTop.textContent = fmt(audio.duration);
     updTime();
   });
