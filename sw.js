@@ -1,7 +1,11 @@
-const V = 'prep1-v7';
+const V = 'prep1-v8';
 const ASSETS = ['./','./index.html','./styles.css','./app.js','./data.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./audio/l1.mp3','./audio/correct.mp3','./audio/wrong.mp3','./audio/levelup.mp3'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(V).then(c => Promise.all(ASSETS.map(u =>
+      fetch(new Request(u, {cache:'reload'})).then(r => r.ok ? c.put(u, r) : null).catch(() => null)
+    ))).then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
