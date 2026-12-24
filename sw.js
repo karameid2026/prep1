@@ -1,5 +1,5 @@
-const V = 'prep1-v10';
-const ASSETS = ['./','./index.html','./styles.css?v=10','./app.js?v=10','./data.js?v=10','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./audio/l1.mp3','./audio/correct.mp3','./audio/wrong.mp3','./audio/levelup.mp3'];
+const V = 'prep1-v11';
+const ASSETS = ['./','./index.html','./styles.css?v=11','./app.js?v=11','./data.js?v=11','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./audio/l1.mp3','./audio/correct.mp3','./audio/wrong.mp3','./audio/levelup.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(V).then(c => Promise.all(ASSETS.map(u =>
