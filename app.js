@@ -54,7 +54,7 @@ function diagram(key){
   if(key==='graticule'){
     var g='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
     g += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
-    var lats=[[20.5,'٣٧° شمالًا',0],[67.8,'٢٣٫٥° شمالًا',0],[150,'٠° خط الاستواء',1],[232.3,'٢٣٫٥° جنوبًا',0],[272.5,'٣٥° جنوبًا',0]];
+    var lats=[[18.2,'٣٧°٤٠ شمالًا',0],[67.8,'مدار السرطان',0],[150,'خط الاستواء',1],[232.3,'مدار الجدي',0],[271.3,'٣٤°٤٠ جنوبًا',0]];
     lats.forEach(function(L){
       var y=L[0], eq=L[2];
       g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
@@ -88,25 +88,23 @@ function diagram(key){
     var g3='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
     g3 += '<g fill="#EAF5EE" stroke="#0B3B2E" stroke-width="0.55" stroke-linejoin="round">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
     g3 += '<circle cx="100" cy="52" r="4.5" fill="#0B3B2E" class="key"/><text x="109" y="48" font-size="9" fill="#0B3B2E">الجزائر</text><text x="109" y="60" font-size="7.5" fill="#5E7A6E">أكبر مساحة</text>';
-    g3 += '<circle cx="122" cy="117" r="4.5" fill="#0B3B2E"/><text x="114" y="112" font-size="9" fill="#0B3B2E" text-anchor="start">نيجيريا</text><text x="114" y="124" font-size="7.5" fill="#5E7A6E" text-anchor="start">أكتر سكانًا</text>';
+    g3 += '<circle cx="226" cy="52" r="4.5" fill="#C9A227"/><text x="216" y="44" font-size="9" fill="#0B3B2E" text-anchor="start">مصر</text>';
     g3 += '<text x="160" y="292" font-size="9.5" fill="#0B3B2E" text-anchor="middle">٥٤ دولة في القارة</text>';
     return svgWrap(g3,'رسم توضيحي مبسط: دول القارة وأكبر دولة مساحة وأكترها سكانًا.');
   }
   if(key==='discoveries'){
     var g4='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    g4 += '<line x1="290" y1="150" x2="34" y2="150" stroke="#C9A227" stroke-width="3"/>';
-    g4 += '<polygon points="34,150 46,144 46,156" fill="#C9A227"/>';
-    g4 += '<text x="290" y="128" font-size="8.5" fill="#5E7A6E" text-anchor="middle">القرن ١٥</text>';
-    g4 += '<circle cx="232" cy="150" r="6" fill="#0B3B2E" class="key"/>';
-    g4 += '<text x="232" y="132" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٨٧</text>';
-    g4 += '<text x="232" y="172" font-size="9.5" fill="#0B3B2E" text-anchor="middle">بارثولوميو دياز</text>';
-    g4 += '<text x="232" y="185" font-size="8.5" fill="#5E7A6E" text-anchor="middle">وصل رأس الرجاء الصالح</text>';
-    g4 += '<circle cx="96" cy="150" r="6" fill="#0B3B2E"/>';
-    g4 += '<text x="96" y="132" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٩٨</text>';
-    g4 += '<text x="96" y="172" font-size="9.5" fill="#0B3B2E" text-anchor="middle">فاسكو دا جاما</text>';
-    g4 += '<text x="96" y="185" font-size="8.5" fill="#5E7A6E" text-anchor="middle">لفّ حوالين إفريقيا ووصل الهند</text>';
-    g4 += '<text x="160" y="240" font-size="8.5" fill="#5E7A6E" text-anchor="middle">الزمن ماشي من اليمين إلى اليسار</text>';
-    return svgWrap(g4,'خط زمني مبسط: الرحلتان المذكورتان في الدرس.');
+    g4 += '<line x1="296" y1="150" x2="24" y2="150" stroke="#C9A227" stroke-width="3"/>';
+    g4 += '<polygon points="24,150 36,144 36,156" fill="#C9A227"/>';
+    var stops=[[266,'حرخوف','رحلات نحو الجنوب'],[190,'نخاو الثاني','بعثة حوالين القارة'],[114,'ابن بطوطة','وصل لمالي'],[40,'البرتغاليون','القرن ١٥ · رأس الرجاء الصالح']];
+    stops.forEach(function(st,k){
+      g4 += '<circle cx="'+st[0]+'" cy="150" r="'+(k===0?6:5)+'" fill="#0B3B2E"'+(k===0?' class="key"':'')+'/>';
+      g4 += '<text x="'+st[0]+'" y="134" font-size="9.5" fill="#0B3B2E" text-anchor="middle">'+st[1]+'</text>';
+      g4 += '<text x="'+st[0]+'" y="172" font-size="7.5" fill="#5E7A6E" text-anchor="middle">'+st[2]+'</text>';
+    });
+    g4 += '<text x="160" y="230" font-size="8.5" fill="#5E7A6E" text-anchor="middle">الزمن ماشي من اليمين إلى اليسار</text>';
+    g4 += '<text x="160" y="250" font-size="8.5" fill="#5E7A6E" text-anchor="middle">دور مصر ثم العرب ثم الأوروبيين</text>';
+    return svgWrap(g4,'خط زمني مبسط: أدوار المصريين والعرب والأوروبيين في اكتشاف القارة، زي ما في الدرس.');
   }
   return '';
 }
