@@ -72,12 +72,13 @@ function renderLesson(id){
 
   /* audio */
   var a = el('div','audio',
-    '<div class="at"><b>شرح صوتي للدرس</b><span>دقيقة ونص تقريبًا</span></div>'+
+    '<div class="at"><b>شرح صوتي للدرس</b><span id="durTop">شرح صوتي</span></div>'+
     '<div class="audio-controls">'+
       '<button class="play" id="playBtn">▶</button>'+
-      '<div class="bar"><i id="barFill"></i></div>'+
+      '<div class="bar" id="bar"><i id="barFill"></i></div>'+
       '<select class="speed" id="speedSel"><option value="0.75">×٠٫٧٥</option><option value="1" selected>×١</option><option value="1.25">×١٫٢٥</option></select>'+
     '</div>'+
+    '<div class="timeRow"><span id="timeLbl">٠:٠٠ / ٠:٠٠</span></div>'+
     '<div class="note" id="audioNote">جاري تحميل التسجيل…</div>');
   v.appendChild(a);
 
@@ -139,18 +140,34 @@ function wireAudio(ls){
   var fill = document.getElementById('barFill');
   var note = document.getElementById('audioNote');
   var speed = document.getElementById('speedSel');
+  var timeLbl = document.getElementById('timeLbl');
+  var barEl = document.getElementById('bar');
+  var durTop = document.getElementById('durTop');
+  function fmt(sec){
+    if(!isFinite(sec) || sec<0) sec = 0;
+    var m = Math.floor(sec/60), ss = Math.floor(sec%60);
+    var t = m+':'+(ss<10?'0':'')+ss;
+    return t.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function updTime(){ if(timeLbl) timeLbl.textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration); }
   audio = new Audio();
   audio.preload = 'metadata';
   audio.src = 'audio/'+ls.id+'.mp3';
   audio.playbackRate = audioRate;
   var ok = false;
-  audio.addEventListener('loadedmetadata', function(){ ok = true; note.textContent = 'التسجيل جاهز · '+Math.round(audio.duration)+' ثانية'; });
+  audio.addEventListener('loadedmetadata', function(){
+    ok = true;
+    note.textContent = 'التسجيل جاهز · '+Math.round(audio.duration)+' ثانية · بيشتغل من غير نت';
+    if(durTop) durTop.textContent = fmt(audio.duration);
+    updTime();
+  });
   audio.addEventListener('error', function(){
     ok = false;
     note.innerHTML = 'التسجيل الصوتي لهذا الدرس لسه بيتسجّل، وهيشتغل أوفلاين أول ما يتحمّل. تقدر تكمل بالقراءة والبطاقات.';
   });
   audio.addEventListener('timeupdate', function(){
     if(audio.duration) fill.style.width = (audio.currentTime/audio.duration*100)+'%';
+    updTime();
   });
   audio.addEventListener('ended', function(){ playBtn.textContent='▶'; fill.style.width='0%'; });
   playBtn.onclick = function(){
@@ -159,6 +176,16 @@ function wireAudio(ls){
     else { audio.pause(); playBtn.textContent='▶'; }
   };
   speed.onchange = function(){ audioRate = parseFloat(speed.value); if(audio) audio.playbackRate = audioRate; };
+  if(barEl){
+    barEl.onclick = function(ev){
+      if(!ok || !isFinite(audio.duration)) return;
+      var r = barEl.getBoundingClientRect();
+      var frac = 1 - (ev.clientX - r.left)/r.width;
+      if(frac<0) frac=0; if(frac>1) frac=1;
+      audio.currentTime = frac*audio.duration;
+      updTime();
+    };
+  }
 }
 
 function wireCards(ls){
