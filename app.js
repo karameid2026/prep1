@@ -57,7 +57,7 @@ function diagram(key){
     var lats=[[18.2,'٣٧°٤٠ شمالًا',0],[67.8,'مدار السرطان',0],[150,'خط الاستواء',1],[232.3,'مدار الجدي',0],[271.3,'٣٤°٤٠ جنوبًا',0]];
     lats.forEach(function(L){
       var y=L[0], eq=L[2];
-      g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
+      g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" '+(eq?'class="draw" ':'')+'stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
       g += '<text x="312" y="'+(y<30?(y+11):(y-4))+'" font-size="8" fill="#6B5A2A" text-anchor="start">'+L[1]+'</text>';
     });
     g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
@@ -94,7 +94,8 @@ function diagram(key){
   }
   if(key==='discoveries'){
     var g4='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    g4 += '<line x1="296" y1="150" x2="24" y2="150" stroke="#C9A227" stroke-width="3"/>';
+    g4 += '<line x1="296" y1="150" x2="24" y2="150" class="draw" stroke="#C9A227" stroke-width="3"/>';
+    g4 += '<circle r="4" fill="#C9A227"><animateMotion dur="7s" repeatCount="indefinite" path="M296 150 L24 150"/></circle>';
     g4 += '<polygon points="24,150 36,144 36,156" fill="#C9A227"/>';
     var stops=[[266,'حرخوف','رحلات نحو الجنوب'],[190,'نخاو الثاني','بعثة حوالين القارة'],[114,'ابن بطوطة','وصل لمالي'],[40,'البرتغاليون','القرن ١٥ · رأس الرجاء الصالح']];
     stops.forEach(function(st,k){
@@ -132,7 +133,8 @@ function diagram(key){
   if(key==='plains'){
     var pl='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
     pl += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
-    pl += '<path d="M214 56 C206 90, 200 110, 196 150 C192 190, 194 220, 190 250" fill="none" stroke="#2E7DA8" stroke-width="2.5" stroke-dasharray="5 3"/>';
+    pl += '<path d="M214 56 C206 90, 200 110, 196 150 C192 190, 194 220, 190 250" class="draw" fill="none" stroke="#2E7DA8" stroke-width="2.5"/>';
+    pl += '<circle r="4" fill="#2E7DA8"><animateMotion dur="6s" repeatCount="indefinite" path="M214 56 C206 90, 200 110, 196 150 C192 190, 194 220, 190 250"/></circle>';
     pl += '<text x="228" y="150" font-size="8.5" fill="#2E7DA8" text-anchor="start">وادي النيل</text>';
     pl += '<text x="160" y="26" font-size="8.5" fill="#0B3B2E" text-anchor="middle">سهول البحر المتوسط</text>';
     pl += '<text x="312" y="120" font-size="8" fill="#0B3B2E" text-anchor="start">سهول البحر الأحمر</text>';
@@ -173,34 +175,58 @@ function renderHome(){
 }
 
 /* ---------- lesson ---------- */
-var audio = null, audioRate = 1;
+var audio = null, audioRate = 1, whyAudio = null;
 function renderLesson(id, secId){
   var ls = L(id); if(!ls || !ls.ready){ location.hash='#/'; return; }
   var v = document.getElementById('view'); v.innerHTML=''; hud();
   v.appendChild(el('div', null, '<h1 class="title">'+esc(ls.title)+'</h1><div class="cite">'+esc(ls.unit)+' · الدرس '+ar(ls.lessonNo)+' · صفحة '+ar(ls.page)+'</div>'));
-  v.appendChild(el('div','audio',
-    '<div class="at"><b>شرح صوتي للدرس</b><span id="durTop">—</span></div>'+
-    '<div class="audio-controls">'+
-      '<button class="play" id="playBtn">▶</button>'+
-      '<div class="bar" id="bar"><i id="barFill"></i></div>'+
-      '<select class="speed" id="speedSel"><option value="0.75">×٠٫٧٥</option><option value="1" selected>×١</option><option value="1.25">×١٫٢٥</option></select>'+
-    '</div>'+
-    '<div class="timeRow"><span id="timeLbl">٠:٠٠ / ٠:٠٠</span></div>'+
-    '<div class="note" id="audioNote">جاري تحميل التسجيل…</div>'));
+  if(ls.segments && ls.segments.length){
+    v.appendChild(el('div','audio',
+      '<div class="at"><b>شرح صوتي</b><span id="segLbl">—</span></div>'+
+      '<div class="audio-controls">'+
+        '<button class="play" id="playBtn">▶</button>'+
+        '<div class="bar" id="bar"><i id="barFill"></i></div>'+
+        '<select class="speed" id="speedSel"><option value="0.75">×٠٫٧٥</option><option value="1" selected>×١</option><option value="1.25">×١٫٢٥</option></select>'+
+      '</div>'+
+      '<div class="timeRow"><span id="timeLbl">٠:٠٠ / ٠:٠٠</span></div>'+
+      '<div class="segs" id="segDots"></div>'+
+      '<div class="checkpoint" id="cp" style="display:none">'+
+        '<div class="cp-title">وقفة صغيرة يا زياد 👇</div>'+
+        '<div class="cp-q" id="cpQ"></div>'+
+        '<div class="row" style="margin-top:10px"><button class="btn small gold" id="cpDone">ردّدت / جاوبت · كمّل</button>'+
+        '<button class="btn small ghost" id="cpShow">شوف الإجابة</button></div>'+
+        '<div class="cp-a" id="cpA" style="display:none"></div>'+
+      '</div>'+
+      '<div class="note" id="audioNote">جاري تحميل الشرح…</div>'));
+  }
   ls.sections.forEach(function(sec){
     var c = el('div','card section reveal',
       '<div class="section-title">'+esc(sec.title)+'</div>'+
       diagram(sec.diagram)+
       '<p>'+esc(sec.text)+'</p>'+
-      '<button class="btn ghost small why-btn">مش فاهم؟</button>'+
+      '<button class="btn ghost small why-btn">مش فاهم؟ اسمع الشرح الأبسط</button>'+
       '<div class="why" style="display:none"><span class="lbl">ببساطة</span><p>'+esc(sec.simpler)+'</p><span class="lbl">مثال من حياتك</span><p>'+esc(sec.example)+'</p></div>');
     c.id = 'sec-'+sec.id;
     var btn = c.querySelector('.why-btn'), box = c.querySelector('.why');
     btn.onclick = function(){
+      var s = st(ls.id);
+      if(s.sections.indexOf(sec.id)<0){ s.sections.push(sec.id); save(); }
+      if(sec.whyAudio){
+        if(whyAudio){ whyAudio.pause(); }
+        if(whyAudio && whyAudio._k === sec.whyAudio && box.style.display !== 'none'){
+          box.style.display='none'; btn.textContent='مش فاهم؟ اسمع الشرح الأبسط'; return;
+        }
+        whyAudio = new Audio('audio/'+sec.whyAudio+'.mp3');
+        whyAudio._k = sec.whyAudio;
+        whyAudio.play().catch(function(){ toast('الصوت مش جاهز'); });
+        whyAudio.onended = function(){ box.style.display='none'; btn.textContent='مش فاهم؟ اسمع الشرح الأبسط'; };
+        box.style.display='block';
+        btn.textContent='اقفل الشرح الأبسط';
+        return;
+      }
       var open = box.style.display !== 'none';
       box.style.display = open ? 'none' : 'block';
-      btn.textContent = open ? 'مش فاهم؟' : 'تمام، فهمت';
-      if(!open){ var s = st(ls.id); if(s.sections.indexOf(sec.id)<0){ s.sections.push(sec.id); save(); } }
+      btn.textContent = open ? 'مش فاهم؟ اسمع الشرح الأبسط' : 'تمام، فهمت';
     };
     v.appendChild(c);
   });
@@ -221,14 +247,10 @@ function renderLesson(id, secId){
   var go = el('button','btn gold','ابدأ الاختبار القصير (٥ أسئلة)');
   go.onclick = function(){ location.hash = '#/quiz/'+ls.id; };
   v.appendChild(go);
-  wireAudio(ls); wireCards(ls); wireWriting(ls); wireReveal();
+  wirePlayer(ls); wireCards(ls); wireWriting(ls); wireReveal();
   if(secId){
     var target = document.getElementById('sec-'+secId);
-    if(target){
-      var wb = target.querySelector('.why'); wb.style.display='block';
-      var bb = target.querySelector('.why-btn'); bb.textContent='تمام، فهمت';
-      setTimeout(function(){ target.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
-    }
+    if(target){ setTimeout(function(){ target.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); }
   }
 }
 function wireReveal(){
@@ -239,20 +261,66 @@ function wireReveal(){
   }, {threshold:0.12});
   els.forEach(function(e){ io.observe(e); });
 }
-function wireAudio(ls){
+function wirePlayer(ls){
+  var segs = ls.segments || []; if(!segs.length) return;
+  var s = st(ls.id);
+  if(!s.segs || s.segs.length !== segs.length) s.segs = segs.map(function(){ return false; });
+  var idx = 0;
+  for(var i=0;i<segs.length;i++){ if(!s.segs[i]){ idx = i; break; } idx = Math.min(i, segs.length-1); }
   var playBtn=document.getElementById('playBtn'), fill=document.getElementById('barFill'), note=document.getElementById('audioNote');
-  var speed=document.getElementById('speedSel'), timeLbl=document.getElementById('timeLbl'), barEl=document.getElementById('bar'), durTop=document.getElementById('durTop');
+  var speed=document.getElementById('speedSel'), timeLbl=document.getElementById('timeLbl'), barEl=document.getElementById('bar');
+  var cp=document.getElementById('cp'), cpQ=document.getElementById('cpQ'), cpA=document.getElementById('cpA'), segLbl=document.getElementById('segLbl'), dots=document.getElementById('segDots');
   function fmt(sec){ if(!isFinite(sec)||sec<0) sec=0; var m=Math.floor(sec/60), ss=Math.floor(sec%60); return ar(m+':'+(ss<10?'0':'')+ss); }
   function upd(){ if(timeLbl) timeLbl.textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration); }
-  audio = new Audio(); audio.preload='metadata'; audio.src='audio/'+ls.id+'.mp3'; audio.playbackRate=audioRate; window.__prepAudio=audio;
-  var ok=false;
-  audio.addEventListener('loadedmetadata', function(){ ok=true; note.textContent='التسجيل جاهز · '+ar(Math.round(audio.duration))+' ثانية · بيشتغل من غير نت'; if(durTop) durTop.textContent=fmt(audio.duration); upd(); });
-  audio.addEventListener('error', function(){ ok=false; note.innerHTML='التسجيل الصوتي لهذا الدرس لسه بيتسجّل، وهيشتغل أوفلاين أول ما يتحمّل.'; });
+  function paint(){
+    segLbl.textContent = 'مقطع '+ar(idx+1)+' من '+ar(segs.length);
+    var h='';
+    for(var i=0;i<segs.length;i++){ h += '<span class="dot'+(s.segs[i]?' done':'')+(i===idx?' now':'')+'"></span>'; }
+    var done = s.segs.filter(Boolean).length;
+    dots.innerHTML = h + '<span class="dots-lbl">'+ar(done)+' / '+ar(segs.length)+' خلصوا</span>';
+  }
+  audio = new Audio(); audio.preload='metadata'; audio.playbackRate=audioRate; window.__prepAudio=audio;
+  function loadSeg(i){
+    idx = i;
+    audio.src = 'audio/'+segs[i].file+'.mp3';
+    audio.playbackRate = audioRate;
+    fill.style.width='0%';
+    note.textContent = 'المقطع '+ar(i+1)+' · بيشتغل من غير نت';
+    playBtn.textContent='▶';
+    cp.style.display='none'; cpA.style.display='none';
+    paint();
+  }
   audio.addEventListener('timeupdate', function(){ if(audio.duration) fill.style.width=(audio.currentTime/audio.duration*100)+'%'; upd(); });
-  audio.addEventListener('ended', function(){ playBtn.textContent='▶'; fill.style.width='0%'; });
-  playBtn.onclick = function(){ if(!ok){ toast('التسجيل لسه بيتجهّز'); return; } if(audio.paused){ audio.play(); playBtn.textContent='❙❙'; } else { audio.pause(); playBtn.textContent='▶'; } };
-  speed.onchange = function(){ audioRate=parseFloat(speed.value); if(audio) audio.playbackRate=audioRate; };
-  if(barEl) barEl.onclick = function(ev){ if(!ok||!isFinite(audio.duration)) return; var r=barEl.getBoundingClientRect(); var frac=1-(ev.clientX-r.left)/r.width; if(frac<0)frac=0; if(frac>1)frac=1; audio.currentTime=frac*audio.duration; upd(); };
+  audio.addEventListener('loadedmetadata', upd);
+  audio.addEventListener('ended', function(){
+    playBtn.textContent='▶';
+    var q = segs[idx];
+    cpQ.textContent = q.q;
+    cpA.textContent = q.a;
+    cpA.style.display='none';
+    cp.style.display='block';
+    cp.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  playBtn.onclick = function(){
+    if(audio.paused){ audio.play().catch(function(){ toast('اضغط تاني للتشغيل'); }); playBtn.textContent='❙❙'; }
+    else { audio.pause(); playBtn.textContent='▶'; }
+  };
+  speed.onchange = function(){ audioRate=parseFloat(speed.value); audio.playbackRate=audioRate; };
+  if(barEl) barEl.onclick = function(ev){ if(!isFinite(audio.duration)) return; var r=barEl.getBoundingClientRect(); var f=1-(ev.clientX-r.left)/r.width; if(f<0)f=0; if(f>1)f=1; audio.currentTime=f*audio.duration; upd(); };
+  document.getElementById('cpDone').onclick = function(){
+    s.segs[idx]=true; S.points+=3; save(); playSnd('correct');
+    cp.style.display='none'; paint();
+    if(idx+1 < segs.length){
+      loadSeg(idx+1);
+      audio.play().catch(function(){});
+      playBtn.textContent='❙❙';
+    } else {
+      note.innerHTML = '<b>برافو يا زياد! خلّصت شرح الدرس كله.</b> يلا نجرب الاختبار القصير.';
+      toast('برافو يا زياد!');
+    }
+  };
+  document.getElementById('cpShow').onclick = function(){ cpA.style.display='block'; };
+  loadSeg(idx);
 }
 function wireCards(ls){
   var box=document.getElementById('flashBox'), btns=document.getElementById('cardBtns'), stat=document.getElementById('cardStat');
