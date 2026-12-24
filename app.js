@@ -45,69 +45,68 @@ function hud(){
 }
 
 /* ---------- diagrams ---------- */
-var AFR = "M130 48 L175 40 L215 46 L245 55 L258 70 L252 92 L262 108 L285 140 L270 165 L245 175 L235 200 L225 230 L205 272 L190 268 L178 240 L168 210 L150 190 L120 175 L95 150 L70 120 L62 95 L78 75 L105 58 Z";
+var AFR = "M55.3 54.1 L55.3 53.4 L55.3 53.2 L55.3 49.1 L61.8 46.5 L65.8 45.9 L69.0 45.0 L70.6 43.2 L75.2 41.9 L75.4 39.3 L77.7 39.0 L79.5 37.7 L84.8 37.1 L85.5 35.7 L84.4 35.0 L83.1 31.3 L82.8 29.2 L81.3 26.9 L85.2 25.0 L89.5 24.4 L92.0 22.9 L95.9 21.9 L102.6 21.3 L109.3 21.0 L111.3 21.5 L115.0 20.1 L119.3 20.1 L120.9 20.9 L123.7 20.7 L122.9 22.5 L123.5 25.8 L122.6 28.7 L120.1 30.7 L120.5 33.3 L123.7 35.4 L123.8 36.2 L126.2 37.6 L127.9 43.9 L129.2 47.0 L129.4 48.6 L128.7 51.5 L129.0 53.1 L128.5 55.0 L128.9 57.2 L127.3 58.7 L129.6 61.2 L129.8 62.7 L131.2 64.7 L133.1 64.0 L136.2 65.7 L138.0 67.8 L124.3 74.5 L112.7 81.4 L107.1 83.0 L102.6 83.3 L102.6 81.1 L100.7 80.5 L98.2 79.5 L97.3 77.9 L83.8 70.2 L70.3 62.6 L55.3 54.1 Z M207.4 165.7 L208.1 169.0 L207.7 170.8 L208.5 172.8 L210.8 174.8 L213.0 179.2 L213.0 179.2 L211.4 178.8 L206.0 179.4 L204.9 179.8 L203.8 182.1 L204.7 183.6 L204.0 187.8 L203.5 191.3 L204.6 191.9 L207.4 193.3 L208.5 192.6 L208.8 196.4 L205.7 196.4 L204.1 194.4 L202.6 193.0 L199.6 192.5 L198.7 190.6 L196.2 191.7 L193.0 191.2 L191.7 189.7 L189.1 189.3 L187.3 189.4 L187.0 188.3 L185.6 188.2 L183.8 188.0 L181.3 188.6 L179.6 188.5 L178.6 188.8 L178.8 184.6 L177.5 183.3 L177.2 181.2 L177.8 179.1 L177.0 177.7 L176.9 175.5 L172.1 175.5 L172.4 174.3 L170.4 174.3 L170.2 174.9 L167.7 175.0 L166.7 177.1 L166.1 178.0 L163.9 177.5 L162.5 178.0 L159.9 178.2 L158.4 176.4 L157.4 175.3 L156.3 173.2 L155.3 170.6 L143.5 170.5 L142.1 170.9 L140.9 170.9 L139.3 171.4 L138.7 170.3 L139.7 169.9 L139.9 168.4 L140.5 167.5 L142.0 166.7 L143.0 167.1 L144.4 165.8 L146.6 165.8 L146.8 166.8 L148.3 167.4 L150.7 165.2 L153.0 163.5 L154.0 162.4 L153.9 159.5 L155.6 156.1 L157.5 154.3 L160.1 152.6 L160.6 151.5 L160.7 150.2 L161.3 149.0 L161.1 147.0 L161.6 143.9 L162.4 141.7 L163.6 139.8 L163.8 137.7 L164.2 135.3 L165.7 133.5 L167.9 132.4 L171.2 133.6 L173.7 134.9 L176.6 135.2 L179.6 135.9 L180.8 133.8 L181.4 133.5 L183.2 133.9 L187.6 132.1 L189.2 132.9 L190.5 132.8 L191.1 131.9 L192.6 131.6 L195.6 132.0 L198.2 132.1 L199.5 131.7 L201.9 134.6 L203.7 135.0 L204.8 134.4 L206.6 134.6 L208.9 133.9 L209.8 135.4 L213.3 137.7 L213.3 137.7 L213.1 141.8 L214.7 142.3 L213.4 143.5 L211.9 144.5 L210.3 146.3 L209.5 147.9 L209.3 150.7 L208.4 152.1 L208.3 154.7 L207.2 155.7 L207.0 157.8 L206.5 158.0 L206.1 159.9 L207.1 161.5 L207.4 165.7 Z";
 function svgWrap(inner, cap){
   return '<div class="dgm"><svg viewBox="0 0 320 300" role="img" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'+
     (cap? '<div class="cap">'+esc(cap)+'</div>':'')+'</div>';
 }
 function diagram(key){
   if(key==='graticule'){
-    var g='';
-    g += '<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    [45,89,166,243,280].forEach(function(y,i){
-      var lab=['٣٧° شمالًا','مدار السرطان ٢٣٫٥° شمالًا','خط الاستواء ٠°','مدار الجدي ٢٣٫٥° جنوبًا','٣٥° جنوبًا'][i];
-      var dash = (i===2) ? '' : ' stroke-dasharray="4 4"';
-      g += '<line x1="52" y1="'+y+'" x2="308" y2="'+y+'" stroke="'+(i===2?'#C9A227':'#C9B98F')+'" stroke-width="'+(i===2?2:1)+'"'+dash+'/>';
-      g += '<text x="50" y="'+(y-3)+'" font-size="8.5" fill="#7A6A3A" text-anchor="end">'+lab+'</text>';
+    var g='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
+    var lats=[[20.5,'٣٧° شمالًا',0],[67.8,'مدار السرطان ٢٣٫٥° شمالًا',0],[150,'خط الاستواء ٠°',1],[232.3,'مدار الجدي ٢٣٫٥° جنوبًا',0],[272.5,'٣٥° جنوبًا',0]];
+    lats.forEach(function(L){
+      var y=L[0], eq=L[2];
+      g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#D8C9A0')+'" stroke-width="'+(eq?2:1)+'"'+(eq?'':' stroke-dasharray="4 4"')+'/>';
+      g += '<text x="314" y="'+(y-3.5)+'" font-size="8" fill="#7A6A3A" text-anchor="end">'+L[1]+'</text>';
     });
-    [95,285].forEach(function(x,i){
-      g += '<line x1="'+x+'" y1="34" x2="'+x+'" y2="290" stroke="#C9B98F" stroke-width="1" stroke-dasharray="4 4"/>';
-      g += '<text x="'+x+'" y="30" font-size="8.5" fill="#7A6A3A" text-anchor="middle">'+(i===0?'١٧° غربًا':'٥١° شرقًا')+'</text>';
-    });
-    g += '<path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="2"/>';
-    g += '<text x="120" y="20" font-size="9" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
-    g += '<text x="22" y="130" font-size="9" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 22 130)">المحيط الأطلنطي</text>';
-    g += '<text x="300" y="120" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 300 120)">البحر الأحمر</text>';
-    g += '<text x="250" y="292" font-size="9" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
-    g += '<circle cx="252" cy="70" r="4.5" fill="#C9A227" class="key"/><text x="266" y="66" font-size="8.5" fill="#8A6D0B">قناة السويس</text>';
+    g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#D8C9A0" stroke-width="1" stroke-dasharray="4 4"/>';
+    g += '<line x1="294" y1="16" x2="294" y2="290" stroke="#D8C9A0" stroke-width="1" stroke-dasharray="4 4"/>';
+    g += '<text x="22" y="12" font-size="8" fill="#7A6A3A" text-anchor="middle">١٧° غربًا</text>';
+    g += '<text x="294" y="12" font-size="8" fill="#7A6A3A" text-anchor="middle">٥١° شرقًا</text>';
+    g += '<path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="1.8" stroke-linejoin="round"/>';
+    g += '<text x="120" y="30" font-size="8.5" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
+    g += '<text x="14" y="150" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 14 150)">المحيط الأطلنطي</text>';
+    g += '<text x="309" y="150" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 309 150)">البحر الأحمر</text>';
+    g += '<text x="235" y="292" font-size="8.5" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
+    g += '<circle cx="220" cy="45" r="4" fill="#C9A227" class="key"/><text x="229" y="40" font-size="8" fill="#8A6D0B">قناة السويس</text>';
     return svgWrap(g,'رسم توضيحي مبسط: إفريقيا وخطوط الطول ودوائر العرض بالقيم اللي في الدرس.');
   }
   if(key==='importance'){
     var g2='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    g2 += '<g transform="translate(80,80) scale(0.55)"><path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="3"/></g>';
-    g2 += '<text x="200" y="40" font-size="10" fill="#0B3B2E" text-anchor="middle">أوروبا</text>';
-    g2 += '<text x="292" y="140" font-size="10" fill="#0B3B2E" text-anchor="middle">آسيا</text>';
-    g2 += '<text x="30" y="240" font-size="10" fill="#0B3B2E" text-anchor="middle">الأمريكتان</text>';
+    g2 += '<g transform="translate(66,56) scale(0.6)"><path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="3"/></g>';
+    g2 += '<text x="176" y="26" font-size="9.5" fill="#0B3B2E" text-anchor="middle">أوروبا</text>';
+    g2 += '<text x="296" y="120" font-size="9.5" fill="#0B3B2E" text-anchor="middle">آسيا</text>';
+    g2 += '<text x="30" y="250" font-size="9.5" fill="#0B3B2E" text-anchor="middle">الأمريكتان</text>';
     g2 += '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#C9A227"/></marker></defs>';
-    g2 += '<line x1="200" y1="48" x2="170" y2="92" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
-    g2 += '<line x1="284" y1="136" x2="232" y2="128" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
-    g2 += '<line x1="52" y1="232" x2="110" y2="200" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
-    g2 += '<circle cx="212" cy="105" r="4.5" fill="#C9A227" class="key"/><text x="222" y="102" font-size="8.5" fill="#8A6D0B">قناة السويس</text>';
-    g2 += '<text x="160" y="288" font-size="9" fill="#5E7A6E" text-anchor="middle">إفريقيا في الوسط: تربط القارات وطرق التجارة بتعدّي على سواحلها</text>';
+    g2 += '<line x1="176" y1="34" x2="158" y2="72" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
+    g2 += '<line x1="286" y1="116" x2="240" y2="112" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
+    g2 += '<line x1="52" y1="240" x2="104" y2="206" stroke="#C9A227" stroke-width="2.5" marker-end="url(#ah)"/>';
+    g2 += '<circle cx="198" cy="83" r="4" fill="#C9A227" class="key"/><text x="206" y="79" font-size="8" fill="#8A6D0B">قناة السويس</text>';
+    g2 += '<text x="160" y="288" font-size="8.5" fill="#5E7A6E" text-anchor="middle">إفريقيا في الوسط: تربط القارات وطرق التجارة بتعدّي على سواحلها</text>';
     return svgWrap(g2,'رسم توضيحي مبسط: إفريقيا حلقة وصل بين القارات.');
   }
   if(key==='political'){
     var g3='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    g3 += '<path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="2"/>';
-    g3 += '<circle cx="160" cy="72" r="5" fill="#0B3B2E" class="key"/><line x1="160" y1="72" x2="232" y2="52" stroke="#0B3B2E" stroke-width="1"/><text x="238" y="50" font-size="9.5" fill="#0B3B2E">الجزائر</text><text x="238" y="62" font-size="8" fill="#5E7A6E">أكبر مساحة</text>';
-    g3 += '<circle cx="132" cy="152" r="5" fill="#0B3B2E"/><line x1="132" y1="152" x2="60" y2="176" stroke="#0B3B2E" stroke-width="1"/><text x="56" y="174" font-size="9.5" fill="#0B3B2E" text-anchor="end">نيجيريا</text><text x="56" y="186" font-size="8" fill="#5E7A6E" text-anchor="end">أكتر سكانًا</text>';
-    g3 += '<text x="160" y="290" font-size="10" fill="#0B3B2E" text-anchor="middle">٥٤ دولة في القارة</text>';
+    g3 += '<path d="'+AFR+'" fill="#DFF0E4" stroke="#0B3B2E" stroke-width="1.8" stroke-linejoin="round"/>';
+    g3 += '<circle cx="100" cy="52" r="4.5" fill="#0B3B2E" class="key"/><text x="109" y="48" font-size="9" fill="#0B3B2E">الجزائر</text><text x="109" y="60" font-size="7.5" fill="#5E7A6E">أكبر مساحة</text>';
+    g3 += '<circle cx="122" cy="117" r="4.5" fill="#0B3B2E"/><text x="114" y="112" font-size="9" fill="#0B3B2E" text-anchor="end">نيجيريا</text><text x="114" y="124" font-size="7.5" fill="#5E7A6E" text-anchor="end">أكتر سكانًا</text>';
+    g3 += '<text x="160" y="292" font-size="9.5" fill="#0B3B2E" text-anchor="middle">٥٤ دولة في القارة</text>';
     return svgWrap(g3,'رسم توضيحي مبسط: دول القارة وأكبر دولة مساحة وأكترها سكانًا.');
   }
   if(key==='discoveries'){
     var g4='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
-    g4 += '<line x1="290" y1="150" x2="30" y2="150" stroke="#C9A227" stroke-width="3"/>';
-    g4 += '<polygon points="30,150 42,144 42,156" fill="#C9A227"/>';
-    g4 += '<text x="290" y="132" font-size="9" fill="#5E7A6E" text-anchor="middle">القرن ١٥</text>';
+    g4 += '<line x1="290" y1="150" x2="34" y2="150" stroke="#C9A227" stroke-width="3"/>';
+    g4 += '<polygon points="34,150 46,144 46,156" fill="#C9A227"/>';
+    g4 += '<text x="290" y="128" font-size="8.5" fill="#5E7A6E" text-anchor="middle">القرن ١٥</text>';
     g4 += '<circle cx="232" cy="150" r="6" fill="#0B3B2E" class="key"/>';
-    g4 += '<text x="232" y="126" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٨٧</text>';
-    g4 += '<text x="232" y="176" font-size="9.5" fill="#0B3B2E" text-anchor="middle">بارثولوميو دياز</text>';
-    g4 += '<text x="232" y="189" font-size="8.5" fill="#5E7A6E" text-anchor="middle">رأس الرجاء الصالح</text>';
+    g4 += '<text x="232" y="132" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٨٧</text>';
+    g4 += '<text x="232" y="172" font-size="9.5" fill="#0B3B2E" text-anchor="middle">بارثولوميو دياز</text>';
+    g4 += '<text x="232" y="185" font-size="8.5" fill="#5E7A6E" text-anchor="middle">وصل رأس الرجاء الصالح</text>';
     g4 += '<circle cx="96" cy="150" r="6" fill="#0B3B2E"/>';
-    g4 += '<text x="96" y="126" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٩٨</text>';
-    g4 += '<text x="96" y="176" font-size="9.5" fill="#0B3B2E" text-anchor="middle">فاسكو دا جاما</text>';
-    g4 += '<text x="96" y="189" font-size="8.5" fill="#5E7A6E" text-anchor="middle">لفّ حوالين إفريقيا ووصل الهند</text>';
-    g4 += '<text x="160" y="240" font-size="9" fill="#5E7A6E" text-anchor="middle">الزمن ماشي من اليمين للشمال</text>';
+    g4 += '<text x="96" y="132" font-size="12" fill="#0B3B2E" text-anchor="middle">١٤٩٨</text>';
+    g4 += '<text x="96" y="172" font-size="9.5" fill="#0B3B2E" text-anchor="middle">فاسكو دا جاما</text>';
+    g4 += '<text x="96" y="185" font-size="8.5" fill="#5E7A6E" text-anchor="middle">لفّ حوالين إفريقيا ووصل الهند</text>';
+    g4 += '<text x="160" y="240" font-size="8.5" fill="#5E7A6E" text-anchor="middle">الزمن ماشي من اليمين إلى اليسار</text>';
     return svgWrap(g4,'خط زمني مبسط: الرحلتان المذكورتان في الدرس.');
   }
   return '';
