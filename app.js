@@ -38,7 +38,7 @@ function renderHome(){
     '<h2>'+esc(BOOK.book.title)+'</h2>'+
     '<div class="muted">'+esc(BOOK.book.grade)+' · '+esc(BOOK.book.term)+' · '+esc(BOOK.book.year)+'</div>'+
     '<div class="progress-line"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="muted">خلصت '+doneCount()+' من '+LESSONS.length+' دروس · '+pct+'%</div>'+
+    '<div class="muted">خلصت '+doneCount()+' من '+LESSONS.length+' درس · '+pct+'%</div>'+
     '<div class="srcnote">المحتوى ملخص من كتاب الوزارة: '+esc(BOOK.book.publisher)+'، '+BOOK.book.pages+' صفحة.</div>');
   v.appendChild(intro);
   var lastUnit = 0, box = null;
