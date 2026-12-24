@@ -154,6 +154,7 @@ function wireAudio(ls){
   audio.preload = 'metadata';
   audio.src = 'audio/'+ls.id+'.mp3';
   audio.playbackRate = audioRate;
+  window.__prepAudio = audio;
   var ok = false;
   audio.addEventListener('loadedmetadata', function(){
     ok = true;
