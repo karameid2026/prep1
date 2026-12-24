@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B2E">
+<title>دراساتي — الصف الأول الإعدادي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">د</div>
+      <div>
+        <div class="brand-title">دراساتي</div>
+        <div class="brand-sub">الصف الأول الإعدادي</div>
+      </div>
+    </div>
+    <div class="hud" id="hud"></div>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar">
+    <button data-nav="home" class="tab active">المنهج</button>
+    <button data-nav="progress" class="tab">تقدمي</button>
+    <button data-nav="parent" class="tab">ولي الأمر</button>
+  </nav>
+</div>
+<div id="toast" class="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
