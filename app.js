@@ -58,7 +58,7 @@ function diagram(key){
     lats.forEach(function(L){
       var y=L[0], eq=L[2];
       g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
-      g += '<text x="312" y="'+(y-4)+'" font-size="8" fill="#6B5A2A" text-anchor="start">'+L[1]+'</text>';
+      g += '<text x="312" y="'+(y<30?(y+11):(y-4))+'" font-size="8" fill="#6B5A2A" text-anchor="start">'+L[1]+'</text>';
     });
     g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
     g += '<line x1="294" y1="16" x2="294" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
