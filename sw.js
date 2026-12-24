@@ -1,5 +1,5 @@
-const V = 'prep1-v21';
-const ASSETS = ['./','./index.html','./styles.css?v=21','./app.js?v=21','./data.js?v=21','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./audio/l1-seg1.mp3','./audio/l1-seg2.mp3','./audio/l1-seg3.mp3','./audio/l1-seg4.mp3','./audio/l1-why1.mp3','./audio/l1-why2.mp3','./audio/l1-why3.mp3','./audio/l1-why4.mp3','./audio/l3-seg1.mp3','./audio/l3-seg2.mp3','./audio/l3-seg3.mp3','./audio/l3-why1.mp3','./audio/l3-why2.mp3','./audio/l3-why3.mp3','./audio/correct.mp3','./audio/wrong.mp3','./audio/levelup.mp3'];
+const V = 'prep1-v22';
+const ASSETS = ['./','./index.html','./styles.css?v=22','./app.js?v=22','./data.js?v=22','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./audio/l1-seg1.mp3','./audio/l1-seg2.mp3','./audio/l1-seg3.mp3','./audio/l1-seg4.mp3','./audio/l1-why1.mp3','./audio/l1-why2.mp3','./audio/l1-why3.mp3','./audio/l1-why4.mp3','./audio/l3-seg1.mp3','./audio/l3-seg2.mp3','./audio/l3-seg3.mp3','./audio/l3-why1.mp3','./audio/l3-why2.mp3','./audio/l3-why3.mp3','./audio/correct.mp3','./audio/wrong.mp3','./audio/levelup.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(V).then(c => Promise.all(ASSETS.map(u =>
