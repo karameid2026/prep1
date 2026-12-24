@@ -54,11 +54,11 @@ function diagram(key){
   if(key==='graticule'){
     var g='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
     g += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
-    var lats=[[20.5,'٣٧° شمالًا',0],[67.8,'مدار السرطان ٢٣٫٥° شمالًا',0],[150,'خط الاستواء ٠°',1],[232.3,'مدار الجدي ٢٣٫٥° جنوبًا',0],[272.5,'٣٥° جنوبًا',0]];
+    var lats=[[20.5,'٣٧° شمالًا',0],[67.8,'٢٣٫٥° شمالًا',0],[150,'٠° خط الاستواء',1],[232.3,'٢٣٫٥° جنوبًا',0],[272.5,'٣٥° جنوبًا',0]];
     lats.forEach(function(L){
       var y=L[0], eq=L[2];
       g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
-      g += '<text x="312" y="'+(y-4)+'" font-size="8" fill="#6B5A2A" text-anchor="end">'+L[1]+'</text>';
+      g += '<text x="312" y="'+(y-4)+'" font-size="8" fill="#6B5A2A" text-anchor="start">'+L[1]+'</text>';
     });
     g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
     g += '<line x1="294" y1="16" x2="294" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
@@ -66,7 +66,7 @@ function diagram(key){
     g += '<text x="294" y="12" font-size="8" fill="#6B5A2A" text-anchor="middle">٥١° شرقًا</text>';
     g += '<text x="120" y="28" font-size="8.5" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
     g += '<text x="13" y="150" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 13 150)">المحيط الأطلنطي</text>';
-    g += '<text x="305" y="160" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 305 160)">البحر الأحمر</text>';
+    g += '<text x="302" y="160" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 302 160)">البحر الأحمر</text>';
     g += '<text x="235" y="294" font-size="8.5" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
     g += '<circle cx="222" cy="42" r="4" fill="#C9A227" class="key"/><text x="231" y="37" font-size="8" fill="#8A6D0B">قناة السويس</text>';
     return svgWrap(g,'رسم توضيحي مبسط: إفريقيا وخطوط الطول ودوائر العرض بالقيم اللي في الدرس.');
@@ -89,7 +89,7 @@ function diagram(key){
     var g3='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
     g3 += '<g fill="#EAF5EE" stroke="#0B3B2E" stroke-width="0.55" stroke-linejoin="round">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
     g3 += '<circle cx="100" cy="52" r="4.5" fill="#0B3B2E" class="key"/><text x="109" y="48" font-size="9" fill="#0B3B2E">الجزائر</text><text x="109" y="60" font-size="7.5" fill="#5E7A6E">أكبر مساحة</text>';
-    g3 += '<circle cx="122" cy="117" r="4.5" fill="#0B3B2E"/><text x="114" y="112" font-size="9" fill="#0B3B2E" text-anchor="end">نيجيريا</text><text x="114" y="124" font-size="7.5" fill="#5E7A6E" text-anchor="end">أكتر سكانًا</text>';
+    g3 += '<circle cx="122" cy="117" r="4.5" fill="#0B3B2E"/><text x="114" y="112" font-size="9" fill="#0B3B2E" text-anchor="start">نيجيريا</text><text x="114" y="124" font-size="7.5" fill="#5E7A6E" text-anchor="start">أكتر سكانًا</text>';
     g3 += '<text x="160" y="292" font-size="9.5" fill="#0B3B2E" text-anchor="middle">٥٤ دولة في القارة</text>';
     return svgWrap(g3,'رسم توضيحي مبسط: دول القارة وأكبر دولة مساحة وأكترها سكانًا.');
   }
