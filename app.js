@@ -66,7 +66,7 @@ function diagram(key){
     g += '<text x="294" y="12" font-size="8" fill="#6B5A2A" text-anchor="middle">٥١° شرقًا</text>';
     g += '<text x="120" y="28" font-size="8.5" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
     g += '<text x="13" y="150" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 13 150)">المحيط الأطلنطي</text>';
-    g += '<text x="302" y="160" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 302 160)">البحر الأحمر</text>';
+    g += '<text x="302" y="222" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 302 222)">البحر الأحمر</text>';
     g += '<text x="235" y="294" font-size="8.5" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
     g += '<circle cx="222" cy="42" r="4" fill="#C9A227" class="key"/><text x="231" y="37" font-size="8" fill="#8A6D0B">قناة السويس</text>';
     return svgWrap(g,'رسم توضيحي مبسط: إفريقيا وخطوط الطول ودوائر العرض بالقيم اللي في الدرس.');
