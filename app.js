@@ -53,22 +53,22 @@ function svgWrap(inner, cap){
 function diagram(key){
   if(key==='graticule'){
     var g='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
+    g += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
     var lats=[[20.5,'٣٧° شمالًا',0],[67.8,'مدار السرطان ٢٣٫٥° شمالًا',0],[150,'خط الاستواء ٠°',1],[232.3,'مدار الجدي ٢٣٫٥° جنوبًا',0],[272.5,'٣٥° جنوبًا',0]];
     lats.forEach(function(L){
       var y=L[0], eq=L[2];
-      g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#D8C9A0')+'" stroke-width="'+(eq?2:1)+'"'+(eq?'':' stroke-dasharray="4 4"')+'/>';
-      g += '<text x="314" y="'+(y-3.5)+'" font-size="8" fill="#7A6A3A" text-anchor="end">'+L[1]+'</text>';
+      g += '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+(eq?'#C9A227':'#C9AE6A')+'" stroke-width="'+(eq?2:1)+'" opacity="0.9"'+(eq?'':' stroke-dasharray="4 3"')+'/>';
+      g += '<text x="312" y="'+(y-4)+'" font-size="8" fill="#6B5A2A" text-anchor="end">'+L[1]+'</text>';
     });
-    g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#D8C9A0" stroke-width="1" stroke-dasharray="4 4"/>';
-    g += '<line x1="294" y1="16" x2="294" y2="290" stroke="#D8C9A0" stroke-width="1" stroke-dasharray="4 4"/>';
-    g += '<text x="22" y="12" font-size="8" fill="#7A6A3A" text-anchor="middle">١٧° غربًا</text>';
-    g += '<text x="294" y="12" font-size="8" fill="#7A6A3A" text-anchor="middle">٥١° شرقًا</text>';
-    g += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
-    g += '<text x="120" y="30" font-size="8.5" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
-    g += '<text x="14" y="150" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 14 150)">المحيط الأطلنطي</text>';
-    g += '<text x="309" y="150" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 309 150)">البحر الأحمر</text>';
-    g += '<text x="235" y="292" font-size="8.5" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
-    g += '<circle cx="220" cy="45" r="4" fill="#C9A227" class="key"/><text x="229" y="40" font-size="8" fill="#8A6D0B">قناة السويس</text>';
+    g += '<line x1="22" y1="16" x2="22" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
+    g += '<line x1="294" y1="16" x2="294" y2="290" stroke="#C9AE6A" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
+    g += '<text x="22" y="12" font-size="8" fill="#6B5A2A" text-anchor="middle">١٧° غربًا</text>';
+    g += '<text x="294" y="12" font-size="8" fill="#6B5A2A" text-anchor="middle">٥١° شرقًا</text>';
+    g += '<text x="120" y="28" font-size="8.5" fill="#0B3B2E" text-anchor="middle">البحر المتوسط</text>';
+    g += '<text x="13" y="150" font-size="8.5" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 13 150)">المحيط الأطلنطي</text>';
+    g += '<text x="305" y="160" font-size="8" fill="#0B3B2E" text-anchor="middle" transform="rotate(-90 305 160)">البحر الأحمر</text>';
+    g += '<text x="235" y="294" font-size="8.5" fill="#0B3B2E" text-anchor="middle">المحيط الهندي</text>';
+    g += '<circle cx="222" cy="42" r="4" fill="#C9A227" class="key"/><text x="231" y="37" font-size="8" fill="#8A6D0B">قناة السويس</text>';
     return svgWrap(g,'رسم توضيحي مبسط: إفريقيا وخطوط الطول ودوائر العرض بالقيم اللي في الدرس.');
   }
   if(key==='importance'){
