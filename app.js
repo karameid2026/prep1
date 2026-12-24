@@ -106,6 +106,41 @@ function diagram(key){
     g4 += '<text x="160" y="250" font-size="8.5" fill="#5E7A6E" text-anchor="middle">دور مصر ثم العرب ثم الأوروبيين</text>';
     return svgWrap(g4,'خط زمني مبسط: أدوار المصريين والعرب والأوروبيين في اكتشاف القارة، زي ما في الدرس.');
   }
+  if(key==='plateaus'){
+    var p='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
+    p += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
+    var pts=[[112,64,'هضبة شمال إفريقيا','منخفضة وواسعة'],[248,118,'هضبة الحبشة','أعلى هضاب القارة'],[170,168,'هضبة البحيرات','خط الاستواء يمر بها'],[186,236,'الهضبة الجنوبية','الأخدود العظيم']];
+    pts.forEach(function(q,k){
+      p += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="#0B3B2E"'+(k===0?' class="key"':'')+'/>';
+      p += '<text x="'+(q[0]+8)+'" y="'+(q[1]-4)+'" font-size="9" fill="#0B3B2E" text-anchor="start">'+q[2]+'</text>';
+      p += '<text x="'+(q[0]+8)+'" y="'+(q[1]+7)+'" font-size="7.5" fill="#5E7A6E" text-anchor="start">'+q[3]+'</text>';
+    });
+    return svgWrap(p,'رسم توضيحي مبسط: مواقع الهضاب الأربع في القارة زي ما في الدرس.');
+  }
+  if(key==='mountains'){
+    var m='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
+    m += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
+    function tri(x,y,c){ return '<polygon points="'+x+','+(y-7)+' '+(x-6)+','+(y+5)+' '+(x+6)+','+(y+5)+'" fill="'+c+'"/>'; }
+    m += tri(76,66,'#0B3B2E')+'<text x="86" y="62" font-size="8.5" fill="#0B3B2E" text-anchor="start">أطلس (التوائية)</text>';
+    m += tri(246,104,'#0B3B2E')+'<text x="254" y="100" font-size="8" fill="#0B3B2E" text-anchor="start">البحر الأحمر</text>';
+    m += tri(214,170,'#C9A227')+'<text x="224" y="166" font-size="8.5" fill="#8A6D0B" text-anchor="start">كلمنجارو</text>';
+    m += tri(196,236,'#0B3B2E')+'<text x="206" y="232" font-size="8" fill="#0B3B2E" text-anchor="start">دراكنزبرج</text>';
+    m += tri(166,262,'#0B3B2E')+'<text x="150" y="284" font-size="8" fill="#0B3B2E" text-anchor="middle">جبال الكاب</text>';
+    m += '<text x="160" y="22" font-size="8.5" fill="#5E7A6E" text-anchor="middle">أعلى قمة في القارة: كلمنجارو</text>';
+    return svgWrap(m,'رسم توضيحي مبسط: أشهر الجبال ومواقعها التقريبية.');
+  }
+  if(key==='plains'){
+    var pl='<rect x="0" y="0" width="320" height="300" fill="#FBF8F1"/>';
+    pl += '<g fill="#DFF0E4" stroke="#CFE3D6" stroke-width="0.7">'+AFR_RINGS.map(function(d){ return '<path d="'+d+'"/>'; }).join('')+'</g>';
+    pl += '<path d="M214 56 C206 90, 200 110, 196 150 C192 190, 194 220, 190 250" fill="none" stroke="#2E7DA8" stroke-width="2.5" stroke-dasharray="5 3"/>';
+    pl += '<text x="228" y="150" font-size="8.5" fill="#2E7DA8" text-anchor="start">وادي النيل</text>';
+    pl += '<text x="160" y="26" font-size="8.5" fill="#0B3B2E" text-anchor="middle">سهول البحر المتوسط</text>';
+    pl += '<text x="312" y="120" font-size="8" fill="#0B3B2E" text-anchor="start">سهول البحر الأحمر</text>';
+    pl += '<text x="250" y="292" font-size="8" fill="#0B3B2E" text-anchor="middle">سهول المحيط الهندي</text>';
+    pl += '<text x="8" y="150" font-size="8" fill="#0B3B2E" text-anchor="start">سهول المحيط الأطلنطي</text>';
+    pl += '<text x="160" y="210" font-size="7.5" fill="#5E7A6E" text-anchor="middle">سهول فيضية من طمي الأنهار</text>';
+    return svgWrap(pl,'رسم توضيحي مبسط: السهول الساحلية على حدود القارة ووادي النيل.');
+  }
   return '';
 }
 
